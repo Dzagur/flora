@@ -172,7 +172,7 @@ class Order(models.Model):
 
 class OrderItem(models.Model):
     order = models.ForeignKey(Order, models.CASCADE, related_name='items', verbose_name='Заказ')
-    product = models.ForeignKey(Product, models.PROTECT, related_name='order_items', verbose_name='Букет')
+    product = models.ForeignKey(Product, models.SET_NULL, null=True, blank=True, related_name='order_items', verbose_name='Букет')
     quantity = models.PositiveSmallIntegerField('Количество', default=1)
     price = models.DecimalField('Цена на момент заказа, ₽', max_digits=10, decimal_places=2)
 
@@ -181,4 +181,4 @@ class OrderItem(models.Model):
         verbose_name_plural = 'Состав заказа'
 
     def __str__(self):
-        return f'{self.product} × {self.quantity}'
+        return f'{self.product or "Удалённый букет"} × {self.quantity}'

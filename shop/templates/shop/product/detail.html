@@ -31,8 +31,11 @@
           {% include "shop/product/heart.html" %}
           <button class="btn btn-sm btn-primary"><i class="bi bi-cart-plus"></i> В корзину</button>
           {% if user.is_staff %}
-            <a class="btn btn-sm btn-outline-primary" href="{% url 'shop:product_edit' product.id %}"><i class="bi bi-pencil"></i> Редактировать</a>
-            <a class="btn btn-sm btn-outline-danger" href="{% url 'shop:product_delete' product.id %}"><i class="bi bi-trash"></i> Удалить</a>
+            <a class="btn btn-sm btn-outline-primary" href="{% url 'shop:product_edit' product.id %}"><i class="bi bi-pencil"></i> Изменить</a>
+            <form method="post" action="{% url 'shop:product_delete' product.id %}" class="d-inline" onsubmit="return confirm('Удалить букет «{{ product.name|escapejs }}»?')">
+              {% csrf_token %}
+              <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i> Удалить</button>
+            </form>
           {% endif %}
         </div>
 

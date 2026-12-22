@@ -111,59 +111,40 @@ def staff_required(view):
 
 @staff_required
 def product_manage(request):
-    products = Product.objects.select_related('category')
-    query = request.GET.get('q', '').strip()
-    if query:
-        products = products.filter(name__icontains=query)
-    return render(request, 'shop/product/manage.html', {'products': products, 'query': query})
-
-
-@staff_required
-def product_create(request):
-    form = ProductForm(request.POST or None, request.FILES or None)
+    form = ProductForm(request.POST or None)
     if form.is_valid():
         product = form.save(commit=False)
         product.slug = 'buket-new'
         product.created_by = request.user
         product.save()
-        form.save_m2m()
         product.slug = f'buket-{product.id}'
         product.save(update_fields=['slug'])
         messages.success(request, f'Букет «{product.name}» добавлен.')
-        return redirect(product)
-    return render(request, 'shop/product/form.html', {'form': form, 'title': 'Новый букет'})
+        return redirect('shop:product_manage')
+    products = Product.objects.select_related('category')
+    return render(request, 'shop/product/manage.html', {'products': products, 'form': form})
 
 
 @staff_required
 def product_edit(request, id):
     product = get_object_or_404(Product, id=id)
-    form = ProductForm(request.POST or None, request.FILES or None, instance=product)
+    form = ProductForm(request.POST or None, instance=product)
     if form.is_valid():
         product = form.save(commit=False)
         product.updated_by = request.user
         product.save()
-        form.save_m2m()
-        messages.success(request, f'Изменения в букете «{product.name}» сохранены.')
-        return redirect(product)
-    return render(request, 'shop/product/form.html', {'form': form, 'title': f'Редактирование: {product.name}', 'product': product})
+        messages.success(request, f'Букет «{product.name}» изменён.')
+        return redirect('shop:product_manage')
+    return render(request, 'shop/product/form.html', {'form': form, 'product': product})
 
 
 @staff_required
+@require_POST
 def product_delete(request, id):
     product = get_object_or_404(Product, id=id)
-    orders = product.order_items.count()
-    if request.method == 'POST':
-        if orders:
-            product.status = Product.Status.DRAFT
-            product.updated_by = request.user
-            product.save()
-            messages.warning(request, f'Букет «{product.name}» есть в заказах, поэтому его нельзя удалить. Он снят с продажи.')
-        else:
-            name = product.name
-            product.delete()
-            messages.success(request, f'Букет «{name}» удалён.')
-        return redirect('shop:product_manage')
-    return render(request, 'shop/product/confirm_delete.html', {'product': product, 'orders': orders})
+    product.delete()
+    messages.success(request, f'Букет «{product.name}» удалён.')
+    return redirect('shop:product_manage')
 
 
 @login_required

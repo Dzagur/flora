@@ -5,17 +5,42 @@
 
 {% block content %}
 <div class="container py-4">
-  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <h1 class="h3 fw-light mb-0"><i class="bi bi-list-ul"></i> Управление букетами</h1>
-    <a href="{% url 'shop:product_create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Добавить букет</a>
+  <h1 class="h3 fw-light mb-3"><i class="bi bi-list-ul"></i> Управление букетами</h1>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <h2 class="h5 mb-3"><i class="bi bi-plus-circle"></i> Добавить букет</h2>
+      <form method="post" class="row g-2 align-items-end">
+        {% csrf_token %}
+        <div class="col-md-3">
+          <label class="form-label small" for="id_name">Название</label>
+          {{ form.name }}
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small" for="id_category">Категория</label>
+          {{ form.category }}
+        </div>
+        <div class="col-md-2">
+          <label class="form-label small" for="id_price">Цена, ₽</label>
+          {{ form.price }}
+        </div>
+        <div class="col-md-2">
+          <label class="form-label small" for="id_status">Статус</label>
+          {{ form.status }}
+        </div>
+        <div class="col-md-2 d-grid">
+          <button class="btn btn-primary"><i class="bi bi-plus-lg"></i> Добавить</button>
+        </div>
+        <div class="col-12">
+          <label class="form-label small" for="id_description">Описание (необязательно)</label>
+          {{ form.description }}
+        </div>
+        {% for field in form %}{% for error in field.errors %}<div class="col-12 text-danger small">{{ field.label }}: {{ error }}</div>{% endfor %}{% endfor %}
+      </form>
+    </div>
   </div>
 
-  <form class="d-flex gap-2 mb-3" style="max-width: 420px;">
-    <input class="form-control" name="q" value="{{ query }}" placeholder="Найти по названию">
-    <button class="btn btn-outline-secondary"><i class="bi bi-search"></i></button>
-  </form>
-  <p class="text-body-secondary small">Всего: {{ products|length }}</p>
-
+  <p class="text-body-secondary small">Всего букетов: {{ products|length }}</p>
   <div class="table-responsive">
     <table class="table align-middle">
       <thead class="table-light">
@@ -31,12 +56,15 @@
             <td class="text-end text-nowrap">{{ product.price|floatformat:0|intcomma }} ₽</td>
             <td>{% if product.status == "DF" %}<span class="badge text-bg-secondary">Черновик</span>{% else %}<span class="badge text-bg-success">В продаже</span>{% endif %}</td>
             <td class="text-end text-nowrap">
-              <a href="{% url 'shop:product_edit' product.id %}" class="btn btn-sm btn-outline-primary" title="Редактировать"><i class="bi bi-pencil"></i></a>
-              <a href="{% url 'shop:product_delete' product.id %}" class="btn btn-sm btn-outline-danger" title="Удалить"><i class="bi bi-trash"></i></a>
+              <a href="{% url 'shop:product_edit' product.id %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i> Изменить</a>
+              <form method="post" action="{% url 'shop:product_delete' product.id %}" class="d-inline" onsubmit="return confirm('Удалить букет «{{ product.name|escapejs }}»?')">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i> Удалить</button>
+              </form>
             </td>
           </tr>
         {% empty %}
-          <tr><td colspan="7">Ничего не найдено.</td></tr>
+          <tr><td colspan="7">Букетов пока нет.</td></tr>
         {% endfor %}
       </tbody>
     </table>
