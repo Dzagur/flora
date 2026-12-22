@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Флора — цветы{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    .btn-primary { --bs-btn-bg: #611714; --bs-btn-border-color: #611714; --bs-btn-hover-bg: #a8323e; --bs-btn-hover-border-color: #a8323e; }
+    a { color: #a8323e; }
+  </style>
+</head>
+<body>
+
+<header data-bs-theme="dark">
+  <div class="collapse text-bg-dark" id="navbarHeader">
+    <div class="container">
+      <div class="row">
+        <div class="col-sm-8 col-md-7 py-4">
+          <h4>О магазине</h4>
+          <p class="text-body-secondary">Флора — цветочный магазин с доставкой по городу. Собираем букеты из свежих цветов, присылаем фото перед отправкой и доставляем с открыткой.</p>
+        </div>
+        <div class="col-sm-4 offset-md-1 py-4">
+          <h4>Контакты</h4>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-white"><i class="bi bi-telegram"></i> Telegram</a></li>
+            <li><a href="#" class="text-white"><i class="bi bi-chat-dots"></i> ВКонтакте</a></li>
+            <li><a href="#" class="text-white"><i class="bi bi-telephone"></i> +7 (999) 000-00-00</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="navbar navbar-expand shadow-sm" style="background-color: #611714;">
+    <div class="container">
+      <a href="{% url 'shop:home' %}" class="navbar-brand">
+        <img src="{% static 'shop/flora-logo.jpg' %}" alt="Flora — flower shop" height="90">
+      </a>
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'shop:home' %}"><i class="bi bi-house"></i> Главная</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'shop:product_list' %}"><i class="bi bi-flower1"></i> Каталог</a></li>
+        {% if user.is_superuser %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'shop:dashboard' %}"><i class="bi bi-bar-chart-line"></i> Дашборд</a></li>
+        {% endif %}
+        {% if user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'shop:favorites' %}"><i class="bi bi-heart"></i> Избранное{% if fav_ids %} ({{ fav_ids|length }}){% endif %}</a></li>
+        {% endif %}
+        {% if user.is_staff %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'shop:product_manage' %}"><i class="bi bi-list-ul"></i> Букеты</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}"><i class="bi bi-gear"></i> Меню менеджера</a></li>
+        {% endif %}
+      </ul>
+      <form class="d-flex me-2" action="{% url 'shop:product_list' %}">
+        <input class="form-control form-control-sm me-1" name="q" value="{{ request.GET.q }}" placeholder="Поиск букета">
+        <button class="btn btn-sm btn-light"><i class="bi bi-search"></i> Найти</button>
+      </form>
+      {% if user.is_authenticated %}
+        <span class="text-white small me-2"><i class="bi bi-person-circle"></i> {{ user.username }}{% if user.is_superuser %} <span class="badge text-bg-warning">админ</span>{% endif %}</span>
+        <form method="post" action="{% url 'logout' %}" class="me-2">
+          {% csrf_token %}
+          <button class="btn btn-sm btn-outline-light"><i class="bi bi-box-arrow-right"></i> Выйти</button>
+        </form>
+      {% else %}
+        <a class="btn btn-sm btn-outline-light me-2" href="{% url 'login' %}"><i class="bi bi-box-arrow-in-right"></i> Войти</a>
+      {% endif %}
+      <button class="navbar-toggler d-block" type="button" data-bs-toggle="collapse" data-bs-target="#navbarHeader" aria-controls="navbarHeader" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  {% if messages %}
+    <div class="container mt-3">
+      {% for message in messages %}
+        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show">{{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+      {% endfor %}
+    </div>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="text-body-secondary py-5">
+  <div class="container">
+    <p class="float-end mb-1"><a href="#"><i class="bi bi-arrow-up-circle"></i> Наверх</a></p>
+    <p class="mb-1">&copy; {% now "Y" %} Флора — цветочный магазин.</p>
+    <p class="mb-0"><i class="bi bi-truck"></i> Доставка по городу · <i class="bi bi-clock"></i> ежедневно с 8:00 до 22:00</p>
+    <p class="small mt-2 mb-0">Фото цветов: <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> (лицензии CC BY, CC BY-SA, общественное достояние).</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

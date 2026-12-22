@@ -1,0 +1,25 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Вход — Флора{% endblock %}
+
+{% block content %}
+<div class="container py-5" style="max-width: 420px;">
+  <h1 class="h3 mb-4"><i class="bi bi-box-arrow-in-right"></i> Вход</h1>
+  {% if form.errors %}
+    <div class="alert alert-danger">Неверный логин или пароль.</div>
+  {% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label" for="id_username">Логин</label>
+      <input class="form-control" id="id_username" name="username" value="{{ form.username.value|default:'' }}" autofocus required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="id_password">Пароль</label>
+      <input class="form-control" id="id_password" type="password" name="password" required>
+    </div>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-primary w-100">Войти</button>
+  </form>
+</div>
+{% endblock %}

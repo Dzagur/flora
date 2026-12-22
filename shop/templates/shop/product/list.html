@@ -1,0 +1,56 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Каталог — Флора{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h1 class="h3 fw-light">
+    {% if query %}Результаты поиска «{{ query }}»{% else %}Каталог букетов{% endif %}
+  </h1>
+  <p class="text-body-secondary">Найдено: {{ products|length }}</p>
+
+  <form class="row g-2 align-items-end mb-4">
+    <div class="col-md-4">
+      <label class="form-label small">Поиск</label>
+      <input class="form-control" name="q" value="{{ query }}" placeholder="Название, состав, категория">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label small">Категория</label>
+      <select class="form-select" name="category">
+        <option value="">Все категории</option>
+        {% for category in categories %}
+          <option value="{{ category.slug }}" {% if category.slug == current_category %}selected{% endif %}>{{ category.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label small">Повод</label>
+      <select class="form-select" name="occasion">
+        <option value="">Любой</option>
+        {% for occasion in occasions %}
+          <option value="{{ occasion.id }}" {% if occasion.id|stringformat:"s" == current_occasion %}selected{% endif %}>{{ occasion.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label small">Сортировка</label>
+      <select class="form-select" name="sort">
+        <option value="new" {% if sort == "new" %}selected{% endif %}>Сначала новые</option>
+        <option value="cheap" {% if sort == "cheap" %}selected{% endif %}>Сначала дешевле</option>
+        <option value="expensive" {% if sort == "expensive" %}selected{% endif %}>Сначала дороже</option>
+      </select>
+    </div>
+    <div class="col-md-1 d-grid">
+      <button class="btn btn-primary"><i class="bi bi-search"></i> Найти</button>
+    </div>
+  </form>
+
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+    {% for product in products %}
+      {% include "shop/product/card.html" %}
+    {% empty %}
+      <p class="text-center w-100 py-5"><i class="bi bi-emoji-frown fs-1 d-block"></i> Ничего не нашлось. Попробуйте другое слово или <a href="{% url 'shop:product_list' %}">сбросьте фильтры</a>.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

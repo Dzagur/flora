@@ -1,0 +1,44 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Дашборд — Флора{% endblock %}
+
+{% block content %}
+  <div class="container py-4">
+    <h1 class="h2 mb-4"><i class="bi bi-speedometer2"></i> Дашборд магазина</h1>
+
+    <div class="row g-3 mb-4">
+      <div class="col-md-6">
+        <div class="card text-bg-light h-100"><div class="card-body">
+          <div class="text-body-secondary"><i class="bi bi-flower1"></i> Букетов в каталоге</div>
+          <div class="fs-2">{{ products }}</div>
+        </div></div>
+      </div>
+      <div class="col-md-6">
+        <div class="card text-bg-light h-100"><div class="card-body">
+          <div class="text-body-secondary"><i class="bi bi-tags"></i> Категорий</div>
+          <div class="fs-2">{{ categories }}</div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="card"><div class="card-body">
+      <h5 class="card-title"><i class="bi bi-bar-chart"></i> Букеты по цене</h5>
+      <canvas id="priceChart" height="110"></canvas>
+    </div></div>
+  </div>
+
+  {{ chart_data|json_script:"chart-data" }}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.min.js"></script>
+<script>
+  const data = JSON.parse(document.getElementById('chart-data').textContent);
+
+  new Chart(document.getElementById('priceChart'), {
+    type: 'bar',
+    data: { labels: data.labels, datasets: [{ label: 'Букетов', data: data.counts, backgroundColor: '#a8323e' }] },
+    options: { plugins: { legend: { display: false } }, scales: { y: { ticks: { precision: 0 } } } }
+  });
+</script>
+{% endblock %}

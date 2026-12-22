@@ -1,0 +1,106 @@
+{% extends "shop/base.html" %}
+{% load humanize %}
+
+{% block title %}Шаблонизатор Django — Флора{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h1 class="h2">{{ title|capfirst }}</h1>
+  <p class="text-body-secondary">Слева код шаблона, справа то, что он выводит на этой странице.</p>
+
+  <h2 class="h4 mt-4"><i class="bi bi-arrow-repeat"></i> 1. Циклы</h2>
+  <table class="table table-bordered align-middle">
+    <thead class="table-light"><tr><th style="width:50%">Код</th><th>Результат</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>{% verbatim %}{% for p in products %} {{ forloop.counter }}. {{ p.name }} {% endfor %}{% endverbatim %}</code></td>
+        <td>{% for p in products %}{{ forloop.counter }}. {{ p.name }}<br>{% endfor %}</td>
+      </tr>
+      <tr>
+        <td><code>{% verbatim %}{% if forloop.first %} … {% if forloop.last %}{% endverbatim %}</code></td>
+        <td>{% for p in products %}{% if forloop.first %}<b>первый:</b> {{ p.name }}{% elif forloop.last %}<br><b>последний:</b> {{ p.name }}{% endif %}{% endfor %}</td>
+      </tr>
+      <tr>
+        <td><code>{% verbatim %}{% cycle "table-light" "table-danger" %}{% endverbatim %}</code> — чередование</td>
+        <td><table class="table table-sm mb-0">{% for p in products %}<tr class="{% cycle 'table-light' 'table-danger' %}"><td>{{ p.name }}</td></tr>{% endfor %}</table></td>
+      </tr>
+      <tr>
+        <td><code>{% verbatim %}{% for x in empty_list %} … {% empty %} Список пуст {% endfor %}{% endverbatim %}</code></td>
+        <td>{% for x in empty_list %}{{ x }}{% empty %}<i class="bi bi-inbox"></i> Список пуст{% endfor %}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="h4 mt-4"><i class="bi bi-signpost-split"></i> 2. Условия</h2>
+  <table class="table table-bordered align-middle">
+    <thead class="table-light"><tr><th style="width:50%">Код</th><th>Результат</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>{% verbatim %}{% if p.price >= 7000 %} Премиум {% elif p.price < 3000 %} Выгодно {% else %} Обычный {% endif %}{% endverbatim %}</code></td>
+        <td>{% for p in products %}{{ p.name }} — {% if p.price >= 7000 %}<span class="badge text-bg-danger">Премиум</span>{% elif p.price < 3000 %}<span class="badge text-bg-success">Выгодно</span>{% else %}<span class="badge text-bg-secondary">Обычный</span>{% endif %}<br>{% endfor %}</td>
+      </tr>
+      <tr>
+        <td><code>{% verbatim %}{% if stock == 0 and not nothing %} Нет в наличии {% endif %}{% endverbatim %}</code></td>
+        <td>{% if stock == 0 and not nothing %}<i class="bi bi-x-octagon text-danger"></i> Нет в наличии{% endif %}</td>
+      </tr>
+      <tr>
+        <td><code>{% verbatim %}{% if "пионы" in tags %} Есть пионы {% endif %}{% endverbatim %}</code></td>
+        <td>{% if "пионы" in tags %}<i class="bi bi-check2"></i> Есть пионы{% endif %}</td>
+      </tr>
+      <tr>
+        <td><code>{% verbatim %}{% firstof nothing "значение по умолчанию" %}{% endverbatim %}</code></td>
+        <td>{% firstof nothing "значение по умолчанию" %}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="h4 mt-4"><i class="bi bi-funnel"></i> 3. Фильтры</h2>
+  <table class="table table-bordered table-sm align-middle">
+    <thead class="table-light"><tr><th style="width:50%">Код</th><th>Результат</th></tr></thead>
+    <tbody>
+      <tr><td><code>{% verbatim %}{{ title|upper }}{% endverbatim %}</code></td><td>{{ title|upper }}</td></tr>
+      <tr><td><code>{% verbatim %}{{ title|title }}{% endverbatim %}</code></td><td>{{ title|title }}</td></tr>
+      <tr><td><code>{% verbatim %}{{ long_text|truncatewords:6 }}{% endverbatim %}</code></td><td>{{ long_text|truncatewords:6 }}</td></tr>
+      <tr><td><code>{% verbatim %}{{ long_text|truncatechars:25 }}{% endverbatim %}</code></td><td>{{ long_text|truncatechars:25 }}</td></tr>
+      <tr><td><code>{% verbatim %}{{ long_text|wordcount }}{% endverbatim %}</code></td><td>{{ long_text|wordcount }}</td></tr>
+      <tr><td><code>{% verbatim %}{{ price|floatformat:2 }}{% endverbatim %}</code></td><td>{{ price|floatformat:2 }}</td></tr>
+      <tr><td><code>{% verbatim %}{{ price|floatformat:0|intcomma }}{% endverbatim %}</code></td><td>{{ price|floatformat:0|intcomma }}</td></tr>
+      <tr><td><code>{% verbatim %}{{ 5|add:3 }}{% endverbatim %}</code></td><td>{{ 5|add:3 }}</td></tr>
+      <tr><td><code>{% verbatim %}{{ created|date:"d.m.Y H:i" }}{% endverbatim %}</code></td><td>{{ created|date:"d.m.Y H:i" }}</td></tr>
+      <tr><td><code>{% verbatim %}{{ created|date:"l, j E Y" }}{% endverbatim %}</code></td><td>{{ created|date:"l, j E Y" }}</td></tr>
+      <tr><td><code>{% verbatim %}{{ tags|join:", " }}{% endverbatim %}</code></td><td>{{ tags|join:", " }}</td></tr>
+      <tr><td><code>{% verbatim %}{{ tags|length }}{% endverbatim %}</code></td><td>{{ tags|length }}</td></tr>
+      <tr><td><code>{% verbatim %}{{ tags|first }} / {{ tags|last }}{% endverbatim %}</code></td><td>{{ tags|first }} / {{ tags|last }}</td></tr>
+      <tr><td><code>{% verbatim %}{{ tags|slice:":2" }}{% endverbatim %}</code></td><td>{{ tags|slice:":2"|join:", " }}</td></tr>
+      <tr><td><code>{% verbatim %}{{ nothing|default:"нет данных" }}{% endverbatim %}</code></td><td>{{ nothing|default:"нет данных" }}</td></tr>
+      <tr><td><code>{% verbatim %}{{ stock|yesno:"есть,нет" }}{% endverbatim %}</code></td><td>{{ stock|yesno:"есть,нет" }}</td></tr>
+      <tr><td><code>{% verbatim %}{{ tags|length }} вид{{ tags|length|pluralize:"а" }} цветов{% endverbatim %}</code></td><td>{{ tags|length }} вид{{ tags|length|pluralize:"а" }} цветов</td></tr>
+      <tr><td><code>{% verbatim %}{{ html }}{% endverbatim %}</code> — HTML экранируется</td><td>{{ html }}</td></tr>
+      <tr><td><code>{% verbatim %}{{ html|safe }}{% endverbatim %}</code> — HTML выполняется</td><td>{{ html|safe }}</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="h4 mt-4"><i class="bi bi-tags"></i> 4. Теги</h2>
+  <table class="table table-bordered align-middle">
+    <thead class="table-light"><tr><th style="width:50%">Код</th><th>Результат</th></tr></thead>
+    <tbody>
+      <tr><td><code>{% verbatim %}{% url 'shop:dashboard' %}{% endverbatim %}</code></td><td><a href="{% url 'shop:dashboard' %}">{% url 'shop:dashboard' %}</a></td></tr>
+      <tr><td><code>{% verbatim %}{% static 'shop/flora-logo.jpg' %}{% endverbatim %}</code></td><td>{% load static %}{% static 'shop/flora-logo.jpg' %}</td></tr>
+      <tr><td><code>{% verbatim %}{% now "d.m.Y H:i" %}{% endverbatim %}</code></td><td>{% now "d.m.Y H:i" %}</td></tr>
+      <tr><td><code>{% verbatim %}{% with first=products.0 %}{{ first.name }}{% endwith %}{% endverbatim %}</code></td><td>{% with first=products.0 %}{{ first.name }}{% endwith %}</td></tr>
+      <tr><td><code>{% verbatim %}{% widthratio 3 4 100 %}%{% endverbatim %}</code> — проценты</td><td>{% widthratio 3 4 100 %}%</td></tr>
+      <tr><td><code>{% verbatim %}{% comment %} не видно на странице {% endcomment %}{% endverbatim %}</code></td><td>{% comment %}Этот текст не попадёт на страницу{% endcomment %}(пусто)</td></tr>
+      <tr><td><code>{% verbatim %}{% include "shop/product/card.html" with product=products.0 %}{% endverbatim %}</code></td><td><div class="row">{% include "shop/product/card.html" with product=products.0 %}</div></td></tr>
+      <tr><td><code>{% verbatim %}{% extends "shop/base.html" %} + {% block content %}{% endverbatim %}</code></td><td>Эта страница наследует шапку и подвал из <code>base.html</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="h4 mt-4"><i class="bi bi-bootstrap"></i> 5. Иконки Bootstrap Icons</h2>
+  <p>Подключены одной строкой в <code>base.html</code>; иконка — тег <code>&lt;i class="bi bi-имя"&gt;&lt;/i&gt;</code>.</p>
+  <div class="row row-cols-3 row-cols-md-6 g-3 text-center mb-4">
+    {% for icon in icons %}
+      <div class="col"><i class="bi bi-{{ icon }} fs-1" style="color:#a8323e"></i><div class="small">{{ icon }}</div></div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

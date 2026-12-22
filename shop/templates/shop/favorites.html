@@ -1,0 +1,17 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Избранное — Флора{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h1 class="h3 fw-light">Избранное</h1>
+  <p class="text-body-secondary">Букетов: {{ products|length }}</p>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+    {% for product in products %}
+      {% include "shop/product/card.html" %}
+    {% empty %}
+      <p>Пока пусто. Нажмите <i class="bi bi-heart text-danger"></i> на букете в <a href="{% url 'shop:product_list' %}">каталоге</a>.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

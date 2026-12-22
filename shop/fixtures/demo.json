@@ -1,0 +1,449 @@
+[
+ {
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+   "username": "admin",
+   "password": "pbkdf2_sha256$600000$c90a1a939c6fba4a24ffc8$jUiy9WyA5MJPGfjeO4hrDB4VDPH+IKNMVgqZt2bC8ss=",
+   "is_superuser": true,
+   "is_staff": true,
+   "is_active": true,
+   "email": "",
+   "first_name": "Олег",
+   "last_name": "Дзагуров",
+   "date_joined": "2026-11-11T10:00:00Z"
+  }
+ },
+ {
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+   "username": "anna",
+   "password": "!",
+   "first_name": "Анна",
+   "last_name": "Смирнова",
+   "email": "anna@example.com",
+   "is_superuser": false,
+   "is_staff": false,
+   "is_active": true,
+   "date_joined": "2026-11-11T10:00:00Z"
+  }
+ },
+ {
+  "model": "auth.user",
+  "pk": 3,
+  "fields": {
+   "username": "ivan",
+   "password": "!",
+   "first_name": "Иван",
+   "last_name": "Петров",
+   "email": "ivan@example.com",
+   "is_superuser": false,
+   "is_staff": false,
+   "is_active": true,
+   "date_joined": "2026-11-11T10:00:00Z"
+  }
+ },
+ {
+  "model": "shop.role",
+  "pk": 1,
+  "fields": {
+   "name": "Администратор"
+  }
+ },
+ {
+  "model": "shop.role",
+  "pk": 2,
+  "fields": {
+   "name": "Покупатель"
+  }
+ },
+ {
+  "model": "shop.role",
+  "pk": 3,
+  "fields": {
+   "name": "Флорист"
+  }
+ },
+ {
+  "model": "shop.role",
+  "pk": 4,
+  "fields": {
+   "name": "Курьер"
+  }
+ },
+ {
+  "model": "shop.profile",
+  "pk": 1,
+  "fields": {
+   "user": 1,
+   "role": 1,
+   "phone": "+7 999 000-00-01",
+   "created_at": "2026-11-11T10:00:00Z"
+  }
+ },
+ {
+  "model": "shop.profile",
+  "pk": 2,
+  "fields": {
+   "user": 2,
+   "role": 2,
+   "phone": "+7 999 111-22-33",
+   "created_at": "2026-11-11T10:00:00Z"
+  }
+ },
+ {
+  "model": "shop.profile",
+  "pk": 3,
+  "fields": {
+   "user": 3,
+   "role": 2,
+   "phone": "",
+   "created_at": "2026-11-11T10:00:00Z"
+  }
+ },
+ {
+  "model": "shop.category",
+  "pk": 1,
+  "fields": {
+   "name": "Розы",
+   "slug": "roses"
+  }
+ },
+ {
+  "model": "shop.category",
+  "pk": 2,
+  "fields": {
+   "name": "Тюльпаны",
+   "slug": "tulips"
+  }
+ },
+ {
+  "model": "shop.category",
+  "pk": 3,
+  "fields": {
+   "name": "Композиции",
+   "slug": "compositions"
+  }
+ },
+ {
+  "model": "shop.occasion",
+  "pk": 1,
+  "fields": {
+   "name": "8 Марта"
+  }
+ },
+ {
+  "model": "shop.occasion",
+  "pk": 2,
+  "fields": {
+   "name": "День рождения"
+  }
+ },
+ {
+  "model": "shop.occasion",
+  "pk": 3,
+  "fields": {
+   "name": "Свадьба"
+  }
+ },
+ {
+  "model": "shop.occasion",
+  "pk": 4,
+  "fields": {
+   "name": "Просто так"
+  }
+ },
+ {
+  "model": "shop.product",
+  "pk": 1,
+  "fields": {
+   "category": 1,
+   "name": "Красные розы",
+   "slug": "krasnye-rozy",
+   "description": "25 красных роз высотой 60 см, атласная лента и открытка.",
+   "price": "4990.00",
+   "emoji": "🌹",
+   "status": "PB",
+   "created_at": "2026-11-11T10:00:00Z",
+   "updated_at": "2026-11-11T10:00:00Z",
+   "created_by": 1,
+   "image": "",
+   "occasions": [
+    2,
+    3
+   ],
+   "updated_by": null
+  }
+ },
+ {
+  "model": "shop.product",
+  "pk": 2,
+  "fields": {
+   "category": 1,
+   "name": "Нежность",
+   "slug": "nezhnost",
+   "description": "15 розовых пионовидных роз в крафтовой бумаге.",
+   "price": "3750.00",
+   "emoji": "🌸",
+   "status": "PB",
+   "created_at": "2026-11-12T10:00:00Z",
+   "updated_at": "2026-11-12T10:00:00Z",
+   "created_by": 1,
+   "image": "",
+   "occasions": [
+    1,
+    4
+   ],
+   "updated_by": null
+  }
+ },
+ {
+  "model": "shop.product",
+  "pk": 3,
+  "fields": {
+   "category": 2,
+   "name": "Солнечные тюльпаны",
+   "slug": "solnechnye-tyulpany",
+   "description": "21 жёлтый тюльпан с зеленью.",
+   "price": "2490.00",
+   "emoji": "🌷",
+   "status": "PB",
+   "created_at": "2026-11-13T10:00:00Z",
+   "updated_at": "2026-11-13T10:00:00Z",
+   "created_by": 1,
+   "image": "",
+   "occasions": [
+    1,
+    4
+   ],
+   "updated_by": null
+  }
+ },
+ {
+  "model": "shop.product",
+  "pk": 4,
+  "fields": {
+   "category": 2,
+   "name": "Весенний микс",
+   "slug": "vesennij-miks",
+   "description": "35 тюльпанов трёх цветов.",
+   "price": "3290.00",
+   "emoji": "💐",
+   "status": "PB",
+   "created_at": "2026-11-14T10:00:00Z",
+   "updated_at": "2026-11-14T10:00:00Z",
+   "created_by": 1,
+   "image": "",
+   "occasions": [
+    1,
+    2
+   ],
+   "updated_by": null
+  }
+ },
+ {
+  "model": "shop.product",
+  "pk": 5,
+  "fields": {
+   "category": 3,
+   "name": "Коробка роз",
+   "slug": "korobka-roz",
+   "description": "Розы и эустомы в шляпной коробке, не нужна ваза.",
+   "price": "5400.00",
+   "emoji": "🎁",
+   "status": "PB",
+   "created_at": "2026-11-15T10:00:00Z",
+   "updated_at": "2026-11-15T10:00:00Z",
+   "created_by": 1,
+   "image": "",
+   "occasions": [
+    2,
+    3
+   ],
+   "updated_by": null
+  }
+ },
+ {
+  "model": "shop.product",
+  "pk": 6,
+  "fields": {
+   "category": 3,
+   "name": "Корзина «Утро»",
+   "slug": "korzina-utro",
+   "description": "Гортензии и хризантемы в плетёной корзине.",
+   "price": "6200.00",
+   "emoji": "🧺",
+   "status": "PB",
+   "created_at": "2026-11-16T10:00:00Z",
+   "updated_at": "2026-11-16T10:00:00Z",
+   "created_by": 1,
+   "image": "",
+   "occasions": [
+    2,
+    4
+   ],
+   "updated_by": null
+  }
+ },
+ {
+  "model": "shop.orderstatus",
+  "pk": 1,
+  "fields": {
+   "name": "Новый"
+  }
+ },
+ {
+  "model": "shop.orderstatus",
+  "pk": 2,
+  "fields": {
+   "name": "Собирается"
+  }
+ },
+ {
+  "model": "shop.orderstatus",
+  "pk": 3,
+  "fields": {
+   "name": "Доставляется"
+  }
+ },
+ {
+  "model": "shop.orderstatus",
+  "pk": 4,
+  "fields": {
+   "name": "Выполнен"
+  }
+ },
+ {
+  "model": "shop.orderstatus",
+  "pk": 5,
+  "fields": {
+   "name": "Отменён"
+  }
+ },
+ {
+  "model": "shop.order",
+  "pk": 1,
+  "fields": {
+   "user": 2,
+   "status": 4,
+   "recipient_name": "Мария Смирнова",
+   "address": "Москва, ул. Тверская, 10, кв. 5",
+   "delivery_date": "2026-11-20T12:00:00Z",
+   "card_text": "С днём рождения, мама!",
+   "total": "11190.00",
+   "created_at": "2026-11-18T09:30:00Z",
+   "updated_at": "2026-11-18T09:30:00Z",
+   "updated_by": 1
+  }
+ },
+ {
+  "model": "shop.orderitem",
+  "pk": 1,
+  "fields": {
+   "order": 1,
+   "product": 1,
+   "quantity": 1,
+   "price": "4990.00"
+  }
+ },
+ {
+  "model": "shop.orderitem",
+  "pk": 2,
+  "fields": {
+   "order": 1,
+   "product": 6,
+   "quantity": 1,
+   "price": "6200.00"
+  }
+ },
+ {
+  "model": "shop.order",
+  "pk": 2,
+  "fields": {
+   "user": 3,
+   "status": 2,
+   "recipient_name": "Ольга Петрова",
+   "address": "Москва, Ленинский пр., 45",
+   "delivery_date": "2026-12-08T15:00:00Z",
+   "card_text": "",
+   "total": "4980.00",
+   "created_at": "2026-12-06T18:10:00Z",
+   "updated_at": "2026-12-06T18:10:00Z",
+   "updated_by": 1
+  }
+ },
+ {
+  "model": "shop.orderitem",
+  "pk": 3,
+  "fields": {
+   "order": 2,
+   "product": 3,
+   "quantity": 2,
+   "price": "2490.00"
+  }
+ },
+ {
+  "model": "shop.order",
+  "pk": 3,
+  "fields": {
+   "user": 2,
+   "status": 1,
+   "recipient_name": "Анна Смирнова",
+   "address": "Москва, ул. Арбат, 3",
+   "delivery_date": "2026-12-10T10:00:00Z",
+   "card_text": "Просто так ❤",
+   "total": "7040.00",
+   "created_at": "2026-12-07T20:00:00Z",
+   "updated_at": "2026-12-07T20:00:00Z",
+   "updated_by": 1
+  }
+ },
+ {
+  "model": "shop.orderitem",
+  "pk": 4,
+  "fields": {
+   "order": 3,
+   "product": 2,
+   "quantity": 1,
+   "price": "3750.00"
+  }
+ },
+ {
+  "model": "shop.orderitem",
+  "pk": 5,
+  "fields": {
+   "order": 3,
+   "product": 4,
+   "quantity": 1,
+   "price": "3290.00"
+  }
+ },
+ {
+  "model": "shop.favorite",
+  "pk": 1,
+  "fields": {
+   "user": 2,
+   "product": 1,
+   "added_at": "2026-11-15T12:00:00Z"
+  }
+ },
+ {
+  "model": "shop.favorite",
+  "pk": 2,
+  "fields": {
+   "user": 2,
+   "product": 5,
+   "added_at": "2026-11-16T12:00:00Z"
+  }
+ },
+ {
+  "model": "shop.favorite",
+  "pk": 3,
+  "fields": {
+   "user": 3,
+   "product": 3,
+   "added_at": "2026-12-01T12:00:00Z"
+  }
+ }
+]
